@@ -109,9 +109,13 @@ sudo chmod a+rw /dev/ttyUSB0
 exit 0
 ```
 To automatically start the Dynamixel ROS Controller on boot press **ALT+F2** and type **gnome-session-properties**. Then press add new and fill the fields as follows:
-```{r, engine='bash', count_lines}
-name: DynamixelRosNode
-command: gnome-terminal --window-with-profile=Unnamed -e 'bash -c "sleep 15s && source /home/${USER}/catkin_ws/devel/setup.bash && sleep 15s && roslaunch my_dynamixel_workbench_tutorial multiple_motor_test.launch"'
+name:
+```{r, engine='bash', count_lines} 
+DynamixelRosNode
+```
+command: 
+```{r, engine='bash', count_lines} 
+gnome-terminal --window-with-profile=Unnamed -e 'bash -c "sleep 15s && source /home/${USER}/catkin_ws/devel/setup.bash && sleep 15s && roslaunch my_dynamixel_workbench_tutorial multiple_motor_test.launch"'
 ```
 Then reebot your system:
 ```{r, engine='bash', count_lines}
