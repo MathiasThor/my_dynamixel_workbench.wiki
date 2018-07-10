@@ -25,7 +25,7 @@ sudo apt-get update
 ```{r, engine='bash', count_lines}
 sudo apt-get install ros-melodic-desktop-full
 ```
-### 2.2) Dynamixel SDK and controller
+### 2.2) Dynamixel SDK and ROS Controller
 Run the following commands to install the remaining dependencies:
 ```{r, engine='bash', count_lines}
 sudo apt-get install -y git cmake python-tempita catkin python-catkin-tools python-lxml xsltproc qt4-qmake libqt4-dev libqscintilla2-dev
@@ -51,7 +51,15 @@ git clone https://github.com/stonier/qt_ros
 ```{r, engine='bash', count_lines}
 source /opt/ros/melodic/setup.bash
 ```
-Add the above command to your .bashrc (use export instead)
+In order to add the above command to your .bashrc use the following command:
+```{r, engine='bash', count_lines}
+gedit ~/.bashrc
+```
+and add the following in the end of the file:
+```{r, engine='bash', count_lines}
+export /opt/ros/melodic/setup.bash
+```
+Finally, compile the dynamixel ros controller:
 ```{r, engine='bash', count_lines}
 cd .. && catkin_make
 ```
