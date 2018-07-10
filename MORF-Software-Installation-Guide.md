@@ -60,7 +60,7 @@ Activate rc.local
 ```
 Now open rc-local.service using the following command:
 ```{r, engine='bash', count_lines}
-sudo gedit /etc/systemd/system/rc-local.service
+sudo nano /etc/systemd/system/rc-local.service
 ```
 and add the following:
 ```{r, engine='bash', count_lines}
@@ -78,7 +78,7 @@ SysVStartPriority=99
 
 [Install]
 WantedBy=multi-user.target
-
+```
 Now make the rc.local file:
 ```{r, engine='bash', count_lines}
 printf '%s\n' '#!/bin/bash -e' 'exit 0' | sudo tee -a /etc/rc.local
