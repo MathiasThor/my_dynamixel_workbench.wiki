@@ -56,12 +56,6 @@ Add the above command to your .bashrc (use export instead)
 cd .. && catkin_make
 ```
 ```{r, engine='bash', count_lines}
-sudo apt-get install ros-melodic-dynamixel-workbench-msgs
-```
-```{r, engine='bash', count_lines}
-sudo apt-get install ros-melodic-dynamixel-sdk
-```
-```{r, engine='bash', count_lines}
 Activate rc.local
 ```
 Now open rc-local.service using the following command:
