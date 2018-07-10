@@ -124,3 +124,4 @@ To install VNC on the onboard NUC computer follow this guide:
 ```{r, engine='bash', count_lines
 https://linuxconfig.org/vnc-server-on-ubuntu-18-04-bionic-beaver-linux 
 ```
+![bitmoji](https://render.bitstrips.com/v2/cpanel/c0c6b631-0229-4042-80f0-140dd391f73a-20ec22bc-5fe2-4596-aab9-58b8d5de5ce9-v1.png?transparent=1&palette=1&width=246)
