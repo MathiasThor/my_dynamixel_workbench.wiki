@@ -28,7 +28,7 @@ sudo apt-get install ros-melodic-desktop-full
 ### Other
 Run the following commands to install the remaining dependencies:
 ```{r, engine='bash', count_lines}
-sudo apt-get install -y git cmake python-tempita python-catkin-tools python-lxml xsltproc qt4-qmake libqt4-dev libqscintilla2-dev
+sudo apt-get install -y git cmake python-tempita catkin python-catkin-tools python-lxml xsltproc qt4-qmake libqt4-dev libqscintilla2-dev
 ```
 Run the following to install the Dynamixel Workbench used for communicating with the servos through ROS:
 ```{r, engine='bash', count_lines}
@@ -43,8 +43,9 @@ git clone https://github.com/MathiasThor/dynamixel-workbench.git
 git clone https://github.com/stonier/qt_ros
 ```
 ```{r, engine='bash', count_lines}
-sudo apt-get install qt4-qmake libqt4-dev libqscintilla2-dev
+source /opt/ros/melodic/setup.bash
 ```
+Add the above command to your .bashrc (use export instead)
 ```{r, engine='bash', count_lines}
 cd .. && catkin_make
 ```
