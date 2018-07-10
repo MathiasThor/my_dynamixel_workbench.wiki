@@ -56,9 +56,6 @@ Add the above command to your .bashrc (use export instead)
 cd .. && catkin_make
 ```
 ## 3) Setup automatic startup
-```{r, engine='bash', count_lines}
-cd
-```
 Now open rc-local.service using the following command:
 ```{r, engine='bash', count_lines}
 sudo nano /etc/systemd/system/rc-local.service
