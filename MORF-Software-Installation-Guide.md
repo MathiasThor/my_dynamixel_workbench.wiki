@@ -39,11 +39,7 @@ mkdir src && cd src
 ```
 ```{r, engine='bash', count_lines}
 git clone https://github.com/MathiasThor/my_dynamixel_workbench.git
-```
-```{r, engine='bash', count_lines}
 git clone https://github.com/MathiasThor/dynamixel-workbench.git
-```
-```{r, engine='bash', count_lines}
 git clone https://github.com/stonier/qt_ros
 ```
 ```{r, engine='bash', count_lines}
