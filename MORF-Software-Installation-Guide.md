@@ -111,7 +111,7 @@ exit 0
 To automatically start the Dynamixel ROS Controller on boot press **ALT+F2** and type **gnome-session-properties**. Then press add new and fill the fields as follows:
 ```{r, engine='bash', count_lines}
 name: DynamixelRosNode
-command: gnome-terminal --window-with-profile=Unnamed -e 'bash -c "sleep 30s && source /home/{$USER}/catkin_ws/devel/setup.bash && sleep 30s && roslaunch my_dynamixel_workbench_tutorial multiple_motor_test.launch"'
+command: gnome-terminal --window-with-profile=Unnamed -e 'bash -c "sleep 30s && source /home/${USER}/catkin_ws/devel/setup.bash && sleep 30s && roslaunch my_dynamixel_workbench_tutorial multiple_motor_test.launch"'
 ```
 Then reebot your system:
 ```{r, engine='bash', count_lines}
