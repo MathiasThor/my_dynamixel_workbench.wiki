@@ -57,7 +57,7 @@ gedit ~/.bashrc
 ```
 and add the following in the end of the file:
 ```{r, engine='bash', count_lines}
-export /opt/ros/melodic/setup.bash
+source /opt/ros/melodic/setup.bash
 ```
 Finally, compile the dynamixel ros controller:
 ```{r, engine='bash', count_lines}
