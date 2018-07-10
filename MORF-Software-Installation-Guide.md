@@ -1,6 +1,6 @@
 This guide assumes that you are running Ubuntu 18 and that you want to control dynamixel XM-430 servos using the U2D2.
 
-## SET USB LATENCY
+## 1) SET USB LATENCY
 Start by setting the USB latency on the NUC for fast communication. This can be done by running the following command:
 ```{r, engine='bash', count_lines}
 sudo usermod -aG dialout $USER && echo 1 | sudo tee /sys/bus/usb-serial/devices/ttyUSB0/latency_timer
@@ -9,9 +9,9 @@ You can check it by running the following:
 ```{r, engine='bash', count_lines}
 cat /sys/bus/usb-serial/devices/ttyUSB0/latency_timer
 ```
-## Install dependencies
+## 2) Install dependencies
 The following dependencies need to be installed on the nuc.
-### ROS
+### 2.1) ROS
 To install ROS melodic on ubuntu 18 run the following commands:
 ```{r, engine='bash', count_lines}
 sudo sh -c 'echo "deb http://packages.ros.org/ros/ubuntu $(lsb_release -sc) main" > /etc/apt/sources.list.d/ros-latest.list'
@@ -25,7 +25,7 @@ sudo apt-get update
 ```{r, engine='bash', count_lines}
 sudo apt-get install ros-melodic-desktop-full
 ```
-### Other
+### 2.2) Dynamixel SDK and controller
 Run the following commands to install the remaining dependencies:
 ```{r, engine='bash', count_lines}
 sudo apt-get install -y git cmake python-tempita catkin python-catkin-tools python-lxml xsltproc qt4-qmake libqt4-dev libqscintilla2-dev
@@ -55,8 +55,9 @@ Add the above command to your .bashrc (use export instead)
 ```{r, engine='bash', count_lines}
 cd .. && catkin_make
 ```
+## 3) Setup automatic startup
 ```{r, engine='bash', count_lines}
-Activate rc.local
+cd
 ```
 Now open rc-local.service using the following command:
 ```{r, engine='bash', count_lines}
@@ -96,7 +97,6 @@ Run the following to check that it is running:
 ```{r, engine='bash', count_lines}
 sudo systemctl status rc-local.service
 ```
-
 Then write the following in rc.local file:
 ```{r, engine='bash', count_lines}
 #!/bin/bash
