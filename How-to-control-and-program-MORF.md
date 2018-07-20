@@ -40,26 +40,27 @@ Start controller (runs your controller):
 ```{r, engine='bash', count_lines}
 ansible-playbook -i inventory morf_controller_start.yml
 ```
-Stop controller:
+### Stop controller:
 ```{r, engine='bash', count_lines}
 ansible-playbook -i inventory morf_controller_stop.yml
 ```
-Transfer controller to robot:
+### Transfer controller to robot:
 ```{r, engine='bash', count_lines}
 ansible-playbook -i inventory morf_transfer_controller.yml
 ```
-Start driver - automatically executed at boot (will make the joints stiff):
+### Start driver - automatically executed at boot (will make the joints stiff):
 ```{r, engine='bash', count_lines}
 ansible-playbook -i inventory morf_driver_start.yml
 ```
-Stop driver (will loosen the joints):
+### Stop driver (will loosen the joints):
 ```{r, engine='bash', count_lines}
 ansible-playbook -i inventory morf_driver_stop.yml
 ```
-Transfer dynamixel workspaces (i.e. the driver) to the robot:
+### Transfer dynamixel workspaces (i.e. the driver) to the robot:
 ```{r, engine='bash', count_lines}
 ansible-playbook -i inventory  morf_update_dynamixel.yml
 ```
+### Show raw log files:
 To see raw log files on the robot first:
 ```{r, engine='bash', count_lines}
 ssh morf-one@192.168.0.1
@@ -72,7 +73,7 @@ and finally Run tail command to follow file:
 ```{r, engine='bash', count_lines}
 tail -f log/main/current
 ```
-Note: If noting is suddenly not written to the file(current), the file might have rotated. Stop the tail command, and start it again to follow the new file.
+**Note**: If noting is suddenly not written to the file(current), the file might have rotated. Stop the tail command, and start it again to follow the new file.
 
 ## Plotting the feedback from the joints
 If you want to see the feedback from the joints, that is published by the NUC-PC, you have to do the following.
