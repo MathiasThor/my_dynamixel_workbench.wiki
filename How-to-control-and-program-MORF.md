@@ -1,3 +1,4 @@
+## Starting MORF
 To control MORF you will first of all need to power op the onboard NUC-PC. To do this plug in the power jack into the NUC-PCand **AFTERWARDS** the battery to the power boards. Then press the black button and wait for the NUC-PC to power up. The NUC-PC is ready when you can see its wireless network called "morf-onepc". The password for this network is _morf1234_. 
 
 The _dynamixel_ros_driver_ will start at boot, and make the joints stiff. **Please make sure that the CF/shoulder joints are in a horizontal configuration, as it in a vertical one will try to move into itself**. 
@@ -14,11 +15,12 @@ Float array: [ID_1, ID_1_DESIRED_POSITION_IN_RAD, ID_2 ID_2_DESIRED_POSITION_IN_
 ```
 Note that the desired positions are in radians and that the sign of the position tells the motor which way to rotate.
 
+## Connecting a joystick
 It is also possible to connect a PS3 joystick to the NUC-PC. Just press the ps button on the joystick (you might need to press it multiple times). If that does not work, then ssh into the NUC-PC (ssh morf-one@192.168.0.1) and run the following while the joystick is connected to the NUC-PC via cable:
 ```{r, engine='bash', count_lines}
 sudo sixpair
 ```
-
+## Installing ansible for wireless controll
 When your laptop is connected to the wireless network of the NUC-PC it is possible to use the following commands to wirelessly control the NUC-PC. These commands, first of all, requires you to have ansible installed:
 ```{r, engine='bash', count_lines}
 sudo apt install ansible
@@ -33,7 +35,7 @@ Note if you get an error stating that you do not have the right premissions run 
 ```{r, engine='bash', count_lines}
 ssh-copy-id morf-one@192.168.0.1
 ```
-
+## Commands for wireless controll
 Start controller (runs your controller):
 ```{r, engine='bash', count_lines}
 ansible-playbook -i inventory morf_controller_start.yml
@@ -60,7 +62,7 @@ ansible-playbook -i inventory  morf_update_dynamixel.yml
 ```
 To see raw log files on the robot first:
 ```{r, engine='bash', count_lines}
-ssh morf-one@morf-onepc.local
+ssh morf-one@192.168.0.1
 ```
 then cd to Service you want to see:
 ```{r, engine='bash', count_lines}
@@ -71,3 +73,25 @@ and finally Run tail command to follow file:
 tail -f log/main/current
 ```
 Note: If noting is suddenly not written to the file(current), the file might have rotated. Stop the tail command, and start it again to follow the new file.
+
+## Plotting the feedback from the joints
+If you want to see the feedback from the joints, that is published by the NUC-PC, you have to do the following.
+Start by writing the following commands on your laptop:
+```{r, engine='bash', count_lines}
+export ROS_IP=0.0.0.0
+export ROS_MASTER_URI=http://192.168.0.1:11311
+```
+then connect to MORF with ssh:
+```{r, engine='bash', count_lines}
+ssh morf-one@192.168.0.1
+```
+finally write the following in the MORF-Terminal:
+```{r, engine='bash', count_lines}
+export ROS_IP=192.168.0.1
+export ROS_MASTER_URI=http://192.168.0.1:11311
+```
+You should now be able to visualize the joint-feedback using:
+```{r, engine='bash', count_lines}
+rosrun rqt_plot rqt_plot
+```
+The above command will open a new window in which you can try to visualize the position of joint 11, by writing **/joint_positions/data[0]** in the _Topic_ field and pressing the _+ botton_.
