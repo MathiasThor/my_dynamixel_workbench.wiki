@@ -27,17 +27,15 @@ When your laptop is connected to the wireless network of the NUC-PC it is possib
 ```{r, engine='bash', count_lines}
 sudo apt install ansible
 ```
-and the MORF playbook:
-```{r, engine='bash', count_lines}
-git clone git@gitlab.com:esrl/morfscripts.git
-```
+the MORF playbook is placed in **/home/${USER}/workspace/gorobots/utils/morfscripts/ansible/Playbook**. If you do not have goRobots, please follow the guide called ['5) Get GoRobots'](https://gitlab.com/ens_sdu/gorobots/wikis/home).
 
-From inside the **Playbook** directory, you can run the following commands.
-Note if you get an error stating that you do not have the right premissions run the following
+**Note** if you get **an error** stating that you do not have the right premissions run the following:
 ```{r, engine='bash', count_lines}
 ssh-copy-id morf-one@192.168.0.1
 ```
 ## Commands for wireless controll
+From inside the **Playbook** (_/home/${USER}/workspace/gorobots/utils/morfscripts/ansible/Playbook_) directory, you can run the following commands.
+
 Start controller (runs your controller):
 ```{r, engine='bash', count_lines}
 ansible-playbook -i inventory morf_controller_start.yml
