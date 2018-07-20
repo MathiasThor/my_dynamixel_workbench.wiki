@@ -98,21 +98,22 @@ tail -f log/main/current
 
 ## Plotting the feedback from the joints
 If you want to see the feedback from the joints, that is published by the NUC-PC, you have to do the following.
-Start by writing the following commands on your laptop:
-```{r, engine='bash', count_lines}
-export ROS_IP=0.0.0.0
-export ROS_MASTER_URI=http://192.168.0.1:11311
-```
-then connect to MORF with ssh:
+
+Start by connecting to MORF with ssh:
 ```{r, engine='bash', count_lines}
 ssh morf-one@192.168.0.1
 ```
-finally write the following in the MORF-Terminal:
+then write the following in the MORF-Terminal:
 ```{r, engine='bash', count_lines}
 export ROS_IP=192.168.0.1
 export ROS_MASTER_URI=http://192.168.0.1:11311
 ```
-You should now be able to visualize the joint-feedback using the following command on your own laptop. Note that this has to be run from the same terminal as you executed the **export ROS...** in:
+then open a new terminal on your laptop and write the following:
+```{r, engine='bash', count_lines}
+export ROS_IP=0.0.0.0
+export ROS_MASTER_URI=http://192.168.0.1:11311
+```
+In the same terminal, as you executed the above commands in on your laptop, you should now be able to visualize the joint-feedback using the following command:
 ```{r, engine='bash', count_lines}
 rosrun rqt_plot rqt_plot
 ```
