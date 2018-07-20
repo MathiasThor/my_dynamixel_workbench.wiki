@@ -27,7 +27,7 @@ When your laptop is connected to the wireless network of the NUC-PC it is possib
 ```{r, engine='bash', count_lines}
 sudo apt install ansible
 ```
-the MORF playbook is placed in **/home/${USER}/workspace/gorobots/utils/morfscripts/ansible/Playbook**. If you do not have goRobots, please follow the guide called ['5) Get GoRobots'](https://gitlab.com/ens_sdu/gorobots/wikis/home).
+the MORF playbook is placed in **/workspace/gorobots/utils/morfscripts/ansible/Playbook**. If you do not have goRobots, please follow the guide called ['5) Get GoRobots'](https://gitlab.com/ens_sdu/gorobots/wikis/home).
 
 **Note** if you get **an error** stating that you do not have the right premissions run the following:
 ```{r, engine='bash', count_lines}
