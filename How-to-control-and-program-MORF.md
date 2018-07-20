@@ -1,6 +1,6 @@
 To control MORF you will first of all need to power op the onboard NUC-PC. To do this plug in the power jack into the NUC-PCand **AFTERWARDS** the battery to the power boards. Then press the black button and wait for the NUC-PC to power up. The NUC-PC is ready when you can see its wireless network called "morf-onepc". The password for this network is _morf1234_. 
 
-The _dynamixel_ros_driver_ will start at boot, and make the joints stiff. **Please make sure that the CF/shoulder joints are in an horizontal configuration, as it in a vertical one will try to move into itself**. 
+The _dynamixel_ros_driver_ will start at boot, and make the joints stiff. **Please make sure that the CF/shoulder joints are in a horizontal configuration, as it in a vertical one will try to move into itself**. 
 
 The _dynamixel_ros_driver_ will be publishing the following topics:
 * joint ID's
@@ -28,7 +28,12 @@ and the MORF playbook:
 git clone git@gitlab.com:esrl/morfscripts.git
 ```
 
-From inside the **Playbook** directory, you can run the following commands:
+From inside the **Playbook** directory, you can run the following commands.
+Note if you get an error stating that you do not have the right premissions run the following
+```{r, engine='bash', count_lines}
+ssh-copy-id morf-one@192.168.0.1
+```
+
 Start controller (runs your controller):
 ```{r, engine='bash', count_lines}
 ansible-playbook -i inventory morf_controller_start.yml
