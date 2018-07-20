@@ -16,7 +16,9 @@ Float array: [ID_1, ID_1_DESIRED_POSITION_IN_RAD, ID_2 ID_2_DESIRED_POSITION_IN_
 Note that the desired positions are in radians and that the sign of the position tells the motor which way to rotate.
 
 ## Connecting a joystick
-It is also possible to connect a PS3 joystick to the NUC-PC. Just press the ps button on the joystick (you might need to press it multiple times). If that does not work, then ssh into the NUC-PC (ssh morf-one@192.168.0.1) and run the following while the joystick is connected to the NUC-PC via cable:
+It is also possible to connect a PS3 joystick to the NUC-PC. Just press the ps button on the joystick (you might need to press it multiple times). Once connected the joystick will vibrate and turn on a red led at 1 on top of it (It will take around 5-15s to connect). 
+
+If that **does not** work, then ssh into the NUC-PC (ssh morf-one@192.168.0.1) and run the following while the joystick is connected to the NUC-PC via cable:
 ```{r, engine='bash', count_lines}
 sudo sixpair
 ```
