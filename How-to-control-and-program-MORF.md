@@ -112,7 +112,7 @@ finally write the following in the MORF-Terminal:
 export ROS_IP=192.168.0.1
 export ROS_MASTER_URI=http://192.168.0.1:11311
 ```
-You should now be able to visualize the joint-feedback using (on your own laptop!):
+You should now be able to visualize the joint-feedback using the following command on your own laptop. Note that this has to be run from the same terminal as you executed the **export ROS...** in:
 ```{r, engine='bash', count_lines}
 rosrun rqt_plot rqt_plot
 ```
