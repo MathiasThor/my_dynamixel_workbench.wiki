@@ -55,9 +55,9 @@ meld .
 ssh-copy-id morf-one@192.168.0.1
 ```
 ## Commands for wireless controll
-From inside the **Playbook** (_/home/${USER}/workspace/gorobots/utils/morfscripts/ansible/Playbook_) directory, you can run the following commands.
+From inside the **Playbook** (_/gorobots/utils/morfscripts/ansible/Playbook_) directory, you can run the following commands.
 
-Start controller (runs your controller):
+### Start controller (runs your controller):
 ```{r, engine='bash', count_lines}
 ansible-playbook -i inventory morf_controller_start.yml
 ```
