@@ -27,9 +27,30 @@ When your laptop is connected to the wireless network of the NUC-PC it is possib
 ```{r, engine='bash', count_lines}
 sudo apt install ansible
 ```
-the MORF playbook is placed in **/workspace/gorobots/utils/morfscripts/ansible/Playbook**. If you do not have goRobots, please follow the guide called ['5) Get GoRobots'](https://gitlab.com/ens_sdu/gorobots/wikis/VREP-Installation).
+the MORF playbook is placed in **/workspace/gorobots/utils/morfscripts/ansible/Playbook**. If you do not have goRobots, please follow the guide called ['5) Get GoRobots'](https://gitlab.com/ens_sdu/gorobots/wikis/VREP-Installation) (contact mathias@mmmi.sdu.dk to get access if you don't have). If you have done this, but still don't have the _morfscripts_ directory then do the following:
 
-**Note** if you get **an error** stating that you do not have the right premissions run the following:
+1. Configure a remote that points to the upstream repository in Git
+```{r, engine='bash', count_lines}
+git remote add upstream git@gitlab.com:ens_sdu/gorobots.git
+```
+2. Fetch the branches and their respective commits from the upstream repository
+```{r, engine='bash', count_lines}
+git fetch upstream
+```
+3. Check out your fork's local master branch.
+```{r, engine='bash', count_lines}
+git checkout master
+```
+4. Merge the changes from upstream/master into your local master branch
+```{r, engine='bash', count_lines}
+git merge upstream/master
+```
+5. Check for merge conflicts with (you may need to install meld)
+```{r, engine='bash', count_lines}
+meld .
+```
+
+**Note** if you get **an error** about missing premissions when running the commands in the next section, then run the following:
 ```{r, engine='bash', count_lines}
 ssh-copy-id morf-one@192.168.0.1
 ```
