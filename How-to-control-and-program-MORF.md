@@ -61,6 +61,7 @@ From inside the **Playbook** (_/gorobots/utils/morfscripts/ansible/Playbook_) di
 ```{r, engine='bash', count_lines}
 ansible-playbook -i inventory morf_controller_start.yml
 ```
+**Note**: If you want to control the robot using a joystick, please connect it before executing this command. Otherwise stop and start the controller again.
 ### Stop controller:
 ```{r, engine='bash', count_lines}
 ansible-playbook -i inventory morf_controller_stop.yml
@@ -69,17 +70,25 @@ ansible-playbook -i inventory morf_controller_stop.yml
 ```{r, engine='bash', count_lines}
 ansible-playbook -i inventory morf_transfer_controller.yml
 ```
-### Start driver - automatically executed at boot (will make the joints stiff):
+### Start driver:
 ```{r, engine='bash', count_lines}
 ansible-playbook -i inventory morf_driver_start.yml
 ```
-### Stop driver (will loosen the joints):
+**Note**: This command is automatically executed at boot.
+**Note**: This will make the joints stiff, so remember to put the legs in a horizontal porisiton before running this command.
+### Stop driver:
 ```{r, engine='bash', count_lines}
 ansible-playbook -i inventory morf_driver_stop.yml
 ```
-### Transfer dynamixel workspaces (i.e. the driver) to the robot:
+**Note**: This will loosen the joint, so make sure that robot will not get damaged if this command is executed.
+### Transfer dynamixel driver (i.e. the driver) to the robot:
 ```{r, engine='bash', count_lines}
 ansible-playbook -i inventory  morf_update_dynamixel.yml
+```
+**Note**: You need to compile the driver afterwards using. See Compiling the dynamixel driver
+### Compiling the dynamixel driver workspace
+```{r, engine='bash', count_lines}
+./compile_dynamixel.sh
 ```
 ### Show raw log files:
 To see raw log files on the robot first:
