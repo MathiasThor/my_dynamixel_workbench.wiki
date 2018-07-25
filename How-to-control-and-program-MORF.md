@@ -4,12 +4,17 @@ To control MORF you will first of all need to power op the onboard NUC-PC. To do
 The _dynamixel_ros_driver_ will start at boot, and make the joints stiff. **Please make sure that the CF/shoulder joints are in a horizontal configuration, as it in a vertical one will try to move into itself**. 
 
 The _dynamixel_ros_driver_ will be publishing the following topics:
-* joint ID's
-* joint Positions
-* joint Velocities
-* joint Torques
-* joint Error States
-and subscribe to multi_joint_commands. If you want to control the motor you can publish to this topic using the following format:
+* joint_IDs
+* joint_Positions
+* joint_Velocities
+* joint_Torques
+* joint_ErrorStates
+
+and subscribing to the following:
+* multi_joint_commands
+* joint_reboot
+
+If you want to control the joints you can publish to the multi_joint_commands topic using the following format:
 ```{r, engine='bash', count_lines}
 Float array: [ID_1, ID_1_DESIRED_POSITION_IN_RAD, ID_2 ID_2_DESIRED_POSITION_IN_RAD, ..., ID_N ID_N_DESIRED_POSITION_IN_RAD]
 ```
@@ -127,3 +132,8 @@ In the same terminal, as you executed the above commands in on your laptop, you 
 rosrun rqt_plot rqt_plot
 ```
 The above command will open a new window in which you can try to visualize the position of joint 11, by writing **/joint_positions/data[0]** in the _Topic_ field and pressing the _+ botton_.
+
+## Support
+Feel free to write me on mathias@mmmi.sdu.dk if you have any issues with this guide.
+
+![bitmoji](https://render.bitstrips.com/v2/cpanel/c0c6b631-0229-4042-80f0-140dd391f73a-20ec22bc-5fe2-4596-aab9-58b8d5de5ce9-v1.png?transparent=1&palette=1&width=246)
