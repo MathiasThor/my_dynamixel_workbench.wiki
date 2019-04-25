@@ -32,9 +32,6 @@ sudo apt-get install -y git cmake python-tempita catkin python-catkin-tools pyth
 ```
 Run the following to install the Dynamixel Workbench used for communicating with the servos through ROS:
 ```{r, engine='bash', count_lines}
-sudo apt-get install ros-melodic-dynamixel-workbench-msgs
-```
-```{r, engine='bash', count_lines}
 sudo apt-get install ros-melodic-dynamixel-sdk
 ```
 ```{r, engine='bash', count_lines}
@@ -46,7 +43,11 @@ mkdir src && cd src
 ```{r, engine='bash', count_lines}
 git clone https://github.com/MathiasThor/my_dynamixel_workbench.git
 git clone https://github.com/MathiasThor/dynamixel-workbench.git
+git clone https://github.com/ROBOTIS-GIT/dynamixel-workbench-msgs.git
 git clone https://github.com/stonier/qt_ros
+```
+```{r, engine='bash', count_lines}
+cd dynamixel-workbench-msgs && git checkout f91ae7dbd5d368a3121ca5bb901771b2e6471c01
 ```
 ```{r, engine='bash', count_lines}
 source /opt/ros/melodic/setup.bash
