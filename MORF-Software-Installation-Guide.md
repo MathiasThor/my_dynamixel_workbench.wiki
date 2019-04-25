@@ -62,7 +62,7 @@ source /opt/ros/melodic/setup.bash
 ```
 Finally, compile the dynamixel ros controller:
 ```{r, engine='bash', count_lines}
-cd .. && catkin_make
+cd ../.. && catkin_make
 ```
 ## 3) Setup automatic startup
 Now open rc-local.service using the following command:
