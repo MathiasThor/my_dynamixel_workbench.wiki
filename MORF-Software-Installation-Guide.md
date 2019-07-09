@@ -28,7 +28,7 @@ sudo apt-get install ros-melodic-desktop-full
 ### 2.2) Dynamixel SDK and ROS Controller
 Run the following commands to install the remaining dependencies:
 ```{r, engine='bash', count_lines}
-sudo apt-get install -y git cmake python-tempita catkin python-catkin-tools python-lxml xsltproc qt4-qmake libqt4-dev libqscintilla2-dev
+sudo apt-get install -y git cmake python-tempita python-catkin-tools python-lxml xsltproc qt4-qmake libqt4-dev libqscintilla2-dev
 ```
 Run the following to install the Dynamixel Workbench used for communicating with the servos through ROS:
 ```{r, engine='bash', count_lines}
@@ -51,6 +51,7 @@ cd dynamixel-workbench-msgs && git checkout f91ae7dbd5d368a3121ca5bb901771b2e647
 ```
 ```{r, engine='bash', count_lines}
 source /opt/ros/melodic/setup.bash
+source /home/$USER/catkin_ws/devel/setup.sh
 ```
 In order to add the above command to your .bashrc use the following command:
 ```{r, engine='bash', count_lines}
@@ -64,7 +65,7 @@ Finally, compile the dynamixel ros controller:
 ```{r, engine='bash', count_lines}
 cd ../.. && catkin_make
 ```
-## 3) Setup automatic startup
+## 3) Setup automatic startup (not required)
 Now open rc-local.service using the following command:
 ```{r, engine='bash', count_lines}
 sudo nano /etc/systemd/system/rc-local.service
